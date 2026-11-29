@@ -9,6 +9,7 @@ export function ExpensesPage() {
   const [gastos, setGastos] = useState<Gasto[]>([])
   const [editando, setEditando] = useState<Gasto | null>(null)
   const [recarga, setRecarga] = useState(0)
+  const [errorGasto, setErrorGasto] = useState('')
 
   useEffect(() => {
     fetchApi('/categories').then(setCategorias)
@@ -20,12 +21,13 @@ export function ExpensesPage() {
 
   async function borrarGasto(id: number) {
     if (!window.confirm('¿Borrar este gasto? Si es recurrente, se borran todas sus repeticiones.')) return
+    setErrorGasto('')
     try {
       await fetchApi(`/expenses/${id}`, { method: 'DELETE' })
       if (editando?.id === id) setEditando(null)
       setRecarga(r => r + 1)
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Error')
+      setErrorGasto(err instanceof Error ? err.message : 'Error')
     }
   }
 
@@ -43,6 +45,7 @@ export function ExpensesPage() {
       />
 
       <h2>Gastos</h2>
+      {errorGasto && <p>{errorGasto}</p>}
       {gastos.length === 0 && <p>No tienes gastos todavía</p>}
       {gastos.map(g => (
         <div key={g.id}>

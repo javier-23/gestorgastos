@@ -1,27 +1,23 @@
 import { useEffect, useState } from 'react'
 import { fetchApi } from '../api'
 import type { Resumen } from '../types'
-import { Budget } from '../components/Budget.tsx';
-import { cambiarMes, nombreMes } from '../format.ts'
+import { Budget } from '../components/Budget.tsx'
 import { LinealChart } from '../components/LinealChart.tsx'
 import { useHistorial } from '../hooks/useHistorial.ts'
 import { Comparation } from '../components/Comparation.tsx'
 import { CategoryDonut} from '../components/CategoryDonut.tsx'
 import { TopExpenses } from '../components/TopExpenses.tsx';
+import { cambiarMes, nombreMes } from '../format'
+import { useOutletContext } from 'react-router'
+import type { LayoutContext } from '../components/Layout'
 
 interface DashboardProps {
   name: string
 }
 
-// Función para obtener el mes actual en formato YYYY-MM (base de datos)
-function mesActual() {
-  const hoy = new Date()
-  return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`
-}
-
 export function DashboardPage({ name }: DashboardProps) {
 
-  const [mes, setMes] = useState(mesActual)
+  const {mes} = useOutletContext() as LayoutContext
   const [resumen, setResumen] = useState<Resumen | null>(null)
   const [error, setError] = useState('')
   const [guardado, setGuardado] = useState(0) // Para forzar la recarga del resumen cuando se guarda un presupuesto
@@ -40,11 +36,20 @@ export function DashboardPage({ name }: DashboardProps) {
                       : null
   
   useEffect(() => {
-    if (!mes) return
+    let activo = true // Para que no haya errores en el cambio
     setError('')
+
     fetchApi(`/summary?month=${mes}`)
-      .then(setResumen)
-      .catch(err => setError(err.message))
+      .then(data => {
+        if (activo) setResumen(data)
+      })
+      .catch(err => {
+        if (activo) setError(err.message)
+      })
+
+      return () => {
+        activo = false
+      }
   }, [mes, guardado])
 
   // Calcular el ahorro (presupuesto-gasto) y si se ha superado o no
@@ -59,9 +64,6 @@ export function DashboardPage({ name }: DashboardProps) {
       <h2>¡Bienvenido/a {name}!</h2>
 
       <h2>Resumen mensual</h2>
-      <button onClick={() => setMes(cambiarMes(mes, -1))} aria-label="Mes anterior">Mes anterior</button>
-        <span style={{ margin: '0 12px' }}>{nombreMes(mes)}</span>
-      <button onClick={() => setMes(cambiarMes(mes, 1))} aria-label="Mes siguiente">Mes siguiente</button>
       {error && <p>{error}</p>}
 
       {resumen && (

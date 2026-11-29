@@ -21,8 +21,8 @@ export function LinealChart({ datos }: HistoryChartProps) {
         <LineChart data={datos}>
           <XAxis dataKey="mes" />
           <Tooltip />
-          <Line type="monotone" dataKey="ingresos" name="Ingresos" stroke="#038934" dot={false} />
-          <Line type="monotone" dataKey="gastos" name="Gastos" stroke="#921c1c" dot={false} />
+          <Line strokeWidth={2} type="monotone" dataKey="ingresos" name="Ingresos" stroke="#038934" dot={false} />
+          <Line strokeWidth={2} type="monotone" dataKey="gastos" name="Gastos" stroke="#921c1c" dot={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

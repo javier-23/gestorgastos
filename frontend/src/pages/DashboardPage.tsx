@@ -61,9 +61,7 @@ export function DashboardPage({ name }: DashboardProps) {
 
   return (
     <div>
-      <h2>¡Bienvenido/a {name}!</h2>
-
-      <h2>Resumen mensual</h2>
+      <h1>¡Bienvenido/a {name}!</h1>
       {error && <p>{error}</p>}
 
       {resumen && (

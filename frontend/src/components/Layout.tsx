@@ -23,15 +23,26 @@ export function Layout({ onLogout }: LayoutProps) {
   return (
     <div className="layout">
 
+      <aside className="sidebar">
+        <h2 className='title'>Gestor de gastos</h2>
+        <strong style={{color:'grey', fontSize:'15px', marginTop:'20px'}}>MENÚ PRINCIPAL</strong>
+        <nav>
+          <NavLink className='navPage' to="/" end>Resumen</NavLink>
+          <NavLink className='navPage' to="/expenses">Gastos</NavLink>
+          <NavLink className='navPage' to="/categories">Categorías</NavLink>
+        </nav>
+        <button onClick={onLogout}>Cerrar sesión</button>
+      </aside>
+
       <div className="content">
         <header className="pagehead">
           <div className="month">
             <button className="btn-secondary" onClick={() => setMes(cambiarMes(mes, -1))} aria-label="Mes anterior">‹</button>
-            <span>{nombreMes(mes)}</span>
+              <span>{nombreMes(mes)}</span>
             <button className="btn-secondary" onClick={() => setMes(cambiarMes(mes, 1))} aria-label="Mes siguiente">›</button>
           </div>
         
-          <Link to="/expenses" className="btn spacer">+ Añadir gasto</Link>
+          <Link to="/expenses" className="btnSpacer">+ Añadir gasto</Link>
         </header>
 
         <main className="page">
@@ -39,16 +50,6 @@ export function Layout({ onLogout }: LayoutProps) {
         </main>
 
       </div>
-
-      <aside className="sidebar">
-        <strong>Gestor de gastos</strong>
-        <nav style={{ display: 'flex', gap: 12 }}>
-          <NavLink to="/" end>Resumen</NavLink>
-          <NavLink to="/expenses">Gastos</NavLink>
-          <NavLink to="/categories">Categorías</NavLink>
-        </nav>
-        <button onClick={onLogout}>Cerrar sesión</button>
-      </aside>
     
     </div>
   )

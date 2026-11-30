@@ -3,8 +3,9 @@
   --green: #3d7a5a;
   --red: #c85a46;
   --white: #f8f8f6;
+  --border-gray: rgba(175, 175, 175, 0.541);
 
-  
+  --radius: 5px;
 }
 
 
@@ -31,13 +32,11 @@ h1,h2,h3,h4{
 
 h1,
 h2 {
-  font-family: var(--heading);
   font-weight: 500;
-  color: var(--text-h);
 }
 
 h1 {
-  font-size: 56px;
+  font-size: 40px;
   letter-spacing: -1.68px;
   margin: 32px 0;
   @media (max-width: 1024px) {
@@ -58,54 +57,100 @@ p {
   margin: 0;
 }
 
-/* Botones: primary por defecto, variantes con clase */
-button {
+/* Botones, y boton de añadir gasto */
+button, .btnSpacer {
   font: inherit;
   font-weight: 500;
   padding: 10px 18px;
   background: var(--black);
   color: #fff;
   border: 1px solid var(--black);
-  border-radius: 5px;
+  border-radius: var(--radius);
   cursor: pointer;
+  text-decoration: none;
 }
 
 button:hover { opacity: 0.9; }
+.btnSpacer:hover { opacity: 0.9; }
 
 .layout {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   min-height: 100vh;
 }
 
 /*Cabecera con el mes y la pagina*/
-.content { 
-  min-width: 0; 
-  grid-column: span 3 / span 3;
+.content {
+  grid-column: span 4 / span 4;
 }
 
 .pagehead {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  padding: var(--space-lg) var(--space-lg) 0;
-  border: 3px solid blue;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem;
+  padding-bottom: 8px;
 }
 
-.page { 
-  max-width: 1280px; 
-  padding: var(--space-lg); 
-  border: 3px solid green;
+.month{
+  display: flex;
+  gap: 5px;
+
+  span{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    padding: 10px;
+    border: 1px solid var(--border-gray);
+    border-radius: var(--radius);
+  }
+}
+
+.page {
+  padding: var(--space-lg);
+  background-color: rgba(234, 234, 234, 0.596);
+  padding: 20px;
 }
 
 .sidebar {
   position: sticky;
+  top: 0;
+  align-self: start;
   height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
-  padding: var(--space-lg) var(--space-md);
-  background: var(--panel);
-  border: 3px solid red;
+  border-right: 2px solid var(--border-gray) ;
+
+  .title{
+    margin: 2rem;
+  }
+
+  nav{
+    display: flex;
+    flex-direction: column;
+  }
+
+  button{
+    margin: auto 1rem 1rem;
+  }
+}
+
+.sidebar nav a.navPage {
+  padding: 10px 15px;
+  margin: 1rem;
+  transition: background-color 0.2s ease;
+  border-radius: var(--radius);
+  color: var(--black);
+  text-decoration: none;
+  display: flex;
+  align-items: flex-start;
+}
+
+.sidebar nav a.navPage:hover {
+  background-color: var(--black);
+  color: white;
+  border-radius: var(--radius);
 }

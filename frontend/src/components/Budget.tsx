@@ -3,10 +3,9 @@ import { fetchApi } from '../api'
 
 interface BudgetProps {
   mes: string
-  onSaved: () => void
 }
 
-export function Budget({ mes, onSaved }: BudgetProps) {
+export function Budget({ mes }: BudgetProps) {
     const [total, setTotal] = useState('')
     const [error, setError] = useState('')
     const [success, setSuccess] = useState(false)
@@ -23,7 +22,6 @@ export function Budget({ mes, onSaved }: BudgetProps) {
             })
             setTotal('')
             setSuccess(true)
-            onSaved()
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Error')
             return

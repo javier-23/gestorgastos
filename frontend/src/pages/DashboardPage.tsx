@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchApi } from '../api'
 import type { Resumen } from '../types'
-import { Budget } from '../components/Budget.tsx'
 import { LinealChart } from '../components/LinealChart.tsx'
 import { useHistorial } from '../hooks/useHistorial.ts'
 import { Comparation } from '../components/Comparation.tsx'
@@ -20,8 +19,8 @@ export function DashboardPage({ name }: DashboardProps) {
   const {mes} = useOutletContext() as LayoutContext
   const [resumen, setResumen] = useState<Resumen | null>(null)
   const [error, setError] = useState('')
-  const [guardado, setGuardado] = useState(0) // Para forzar la recarga del resumen cuando se guarda un presupuesto
-  const { historial, errorHistorial } = useHistorial(mes,guardado)
+  //const [guardado, setGuardado] = useState(0) // Para forzar la recarga del resumen cuando se guarda un presupuesto
+  const { historial, errorHistorial } = useHistorial(mes)
 
   const mesAnterior = cambiarMes(mes, -1)
 
@@ -50,7 +49,7 @@ export function DashboardPage({ name }: DashboardProps) {
       return () => {
         activo = false
       }
-  }, [mes, guardado])
+  }, [mes])
 
   // Calcular el ahorro (presupuesto-gasto) y si se ha superado o no
   const restante = resumen?.remaining ?? 0
@@ -60,15 +59,15 @@ export function DashboardPage({ name }: DashboardProps) {
     : 0
 
   return (
-    <div>
+    <div className="dashboard">
       <h1>¡Bienvenido/a {name}!</h1>
       {error && <p>{error}</p>}
 
       {resumen && (
         <>
-        <section style={{ flexDirection: 'row', display: 'flex', justifyContent: 'center' }}>
+        <section className="summary-section">
         
-          <div style={{ border: '1px solid #e5e7eb', padding: 12, marginBottom: 12 }}>
+          <div className="summary-item">
             <h4>Total Gasto</h4>
             <p>{resumen.spent}€</p>
             {difGasto !== null && (
@@ -76,18 +75,28 @@ export function DashboardPage({ name }: DashboardProps) {
             )}
           </div>
         
-          <div style={{ border: '1px solid #e5e7eb', padding: 12, marginBottom: 12 }}>
+          <div className="summary-item">
             {resumen.budget === null ? (
               <p>No hay presupuesto para este mes</p>
             ) : (
               <>
                 <h4>Presupuesto</h4>
                 <p>{resumen.budget}€</p>
+                <div className="progress-bar">
+                  <div
+                    style={{
+                      width: `${porcentaje}%`,
+                      height: '100%',
+                      borderRadius: '14px',
+                      background: superado ? '#942f27' : '#3d7a5a'
+                    }}
+                  />
+                </div>
               </>
             )}
           </div>
           
-          <div style={{ border: '1px solid #e5e7eb', padding: 12, marginBottom: 12 }}>
+          <div className="summary-item">
             <h4>{superado ? 'Te has pasado en ' : 'Ahorro '}</h4>
             <p>{Math.abs(restante)}€</p>
             {difAhorro !== null && (
@@ -96,30 +105,12 @@ export function DashboardPage({ name }: DashboardProps) {
           </div>
         </section>
 
-        
-        <section style={{ border: '1px solid #e5e7eb', padding: 12, marginBottom: 12 }}>
-            <h4>Progreso del presupuesto</h4>
-              {resumen.budget === null ? (<p>Sin datos</p>) : (null)}
-              <div style={{ background: '#e5e7eb', height: 12, borderRadius: 6 }}>
-                <div
-                  style={{
-                    width: `${porcentaje}%`,
-                    height: '100%',
-                    borderRadius: 6,
-                    background: superado ? '#EF4444' : '#22C55E'
-                  }}
-                />
-              </div>
-        </section>
-
-        <Budget mes={mes} onSaved={() => setGuardado(g => g + 1)} />
-
-        <section>
+        <section className="charts-section">
           <LinealChart datos={historial} />
           <CategoryDonut datos={resumen.byCategory} totalGastos={resumen.spent} />
         </section>
 
-        <TopExpenses mes={mes} refrescar={guardado} />
+        <TopExpenses mes={mes} />
         </>
       )}
     </div>

@@ -15,16 +15,28 @@ export function LinealChart({ datos }: HistoryChartProps) {
   if (datos.length === 0) return null
 
   return (
-    <div style={{ border: '1px solid #e5e7eb', padding: 12, marginBottom: 12 }}>
+    <div style={{
+      backgroundColor: 'var(--white)',
+      borderRadius: 'var(--radius)',
+      padding: 12,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center'
+    }}>
       <h4>Ingresos vs gastos (últimos 6 meses)</h4>
-      <ResponsiveContainer width="100%" height={250}>
-        <LineChart data={datos}>
-          <XAxis dataKey="mes" />
-          <Tooltip />
-          <Line strokeWidth={2} type="monotone" dataKey="ingresos" name="Ingresos" stroke="#038934" dot={false} />
-          <Line strokeWidth={2} type="monotone" dataKey="gastos" name="Gastos" stroke="#921c1c" dot={false} />
-        </LineChart>
-      </ResponsiveContainer>
+      <div style={{
+        margin: 'auto 0',
+        width: '95%'
+      }}>
+        <ResponsiveContainer width="100%" height={300}>
+          <LineChart data={datos}>
+            <XAxis dataKey="mes" />
+            <Tooltip />
+            <Line strokeWidth={2} type="monotone" dataKey="ingresos" name="Ingresos" stroke="#038934" dot={false} />
+            <Line strokeWidth={2} type="monotone" dataKey="gastos" name="Gastos" stroke="#921c1c" dot={false} />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   )
 }

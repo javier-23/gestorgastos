@@ -25,3 +25,15 @@ export function nombreMes(mes: string) {
   const nombre = date.toLocaleString('es-ES', { month: 'long' })
   return nombre.charAt(0).toUpperCase() + nombre.slice(1)
 }
+
+// Función para obtener el mes actual en formato YYYY-MM (base de datos)
+export function mesActual() {
+  const hoy = new Date()
+  return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`
+}
+
+export function mesAnio(mes: string) {
+  const [year, month] = mes.split('-').map(Number)
+  const date = new Date(year, month - 1)
+  return `${date.toLocaleString('es-ES', { month: 'long' })}, ${year}`
+}

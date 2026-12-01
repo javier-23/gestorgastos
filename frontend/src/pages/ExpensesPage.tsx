@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { Categoria, Gasto } from '../types'
 import { ExpenseForm } from '../components/ExpenseForm.tsx'
-import { FRECUENCIAS, formatDate } from '../format'
+import { FRECUENCIAS, formatDate, mesActual } from '../format'
 import { fetchApi } from '../api'
+import { Budget } from '../components/Budget.tsx'
 
 export function ExpensesPage() {
   const [categorias, setCategorias] = useState<Categoria[]>([])
@@ -43,6 +44,8 @@ export function ExpensesPage() {
         }}
         onCancel={() => setEditando(null)}
       />
+
+      <Budget mes={mesActual()} />
 
       <h2>Gastos</h2>
       {errorGasto && <p>{errorGasto}</p>}

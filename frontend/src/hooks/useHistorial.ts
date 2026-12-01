@@ -10,7 +10,7 @@ function nombreMesCorto(mes: string) {
   return new Date(year, month - 1, 1).toLocaleDateString('es-ES', { month: 'short' })
 }
 
-export function useHistorial(mes: string, refrescar: number) {
+export function useHistorial(mes: string) {
   const [historial, setHistorial] = useState<PuntoHistorial[]>([])
   const [errorHistorial, setErrorHistorial] = useState('')
 
@@ -29,7 +29,7 @@ export function useHistorial(mes: string, refrescar: number) {
         })))
       })
       .catch(err => setErrorHistorial(err.message))
-  }, [mes, refrescar])
+  }, [mes])
 
   return { historial, errorHistorial }
 }

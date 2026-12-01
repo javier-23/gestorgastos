@@ -14,10 +14,9 @@ function rangoDelMes(mes: string) {
 
 interface TopExpensesProps {
   mes: string
-  refrescar: number
 }
 
-export function TopExpenses({mes, refrescar}: TopExpensesProps){
+export function TopExpenses({mes}: TopExpensesProps){
 
     const [gastos, setGastos] = useState<Ocurrencia[]>([])
     const [error, setError] = useState('')
@@ -30,10 +29,10 @@ export function TopExpenses({mes, refrescar}: TopExpensesProps){
             .catch(err => { setError(err.message)
         })
 
-    },[mes,refrescar])
+    },[mes])
 
     return(
-        <div style={{border:'1px solid white'}}>
+        <div style={{ backgroundColor: 'var(--white)', borderRadius: 'var(--radius)', padding: 12 }}>
             <h4>Últimos gastos del mes</h4>
             {error && <p>{error}</p>}
             {!error && gastos.length === 0 && <p>Sin gastos este mes</p>}

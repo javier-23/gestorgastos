@@ -40,22 +40,28 @@ export function CategoryDonut({ datos, totalGastos }: CategoriaDonutProps) {
     }
 
     return (
-    <div style={{ border: '1px solid #e5e7eb', padding: 12, marginBottom: 12 }}>
+    <div style={{ backgroundColor: 'var(--white)', borderRadius: 'var(--radius)', padding: 12 }}>
       <h4>Gasto por categoría</h4>
-      <ResponsiveContainer width="100%" height={250}>
+      <ResponsiveContainer width="100%" height={300}>
         <PieChart>
-          <Pie data={data} dataKey="total" nameKey="name" innerRadius={60} outerRadius={100} shape={SectorColoreado}>
+          <Pie data={data} dataKey="total" nameKey="name" innerRadius={80} outerRadius={120} shape={SectorColoreado}>
             <Label value={`Total: ${totalGastos}€`} position="center" />
             <Tooltip />
           </Pie>
         </PieChart>
       </ResponsiveContainer>
 
-      <ul style={{listStyle: 'none', padding: 0, margin: 10}}>
+      <ul style={{width: 'fit-content', margin: 'auto',listStyle: 'none', padding: 0}}>
         {data.map((c,i) => (
             <li
               key={i}
-              style={{display:'flex', alignItems: 'center', justifyContent: 'center', gap: 8}}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '12px 1fr auto',
+                alignItems: 'center',
+                gap: 10,
+                textAlign: 'left'
+              }}
             >
               <span 
                 aria-hidden="true"

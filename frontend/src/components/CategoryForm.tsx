@@ -37,7 +37,7 @@ export function CategoryForm({categoria, onSaved, onCancel}: CategoryFormProps) 
 
     return (
         <form className="form card" onSubmit={handleSubmit}>
-            <h4>{categoria ? 'Editar categoría' : 'Crear categoría'}</h4>
+            <h3>{categoria ? 'Editar categoría' : 'Crear categoría'}</h3>
 
             <label className="field">
             <span>Nombre</span>

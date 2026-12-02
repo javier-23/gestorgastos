@@ -50,6 +50,12 @@ h2 {
     font-size: 20px;
   }
 }
+h3 {
+  font-size: 18px;
+  line-height: 118%;
+  letter-spacing: -0.18px;
+  margin: 0 0 20px;
+}
 p {
   margin: 0;
 }
@@ -328,15 +334,13 @@ tr.editing { background: var(--background-page); }
 
 /* Categoría: pastilla neutra con el color del usuario solo en el punto */
 .pill {
-  display: inline-flex;
+  display: flex;
+  flex-direction: row;
+  height: 50px;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
-  background: var(--background-page);
-  border-radius: 9999px;
-  font-size: 12px;
+  font-size: 25px;
 }
-.pill .dot { width: 6px; height: 6px; border-radius: 50%; }
 
 /* Móvil: el menú pasa arriba y el contenido ocupa todo el ancho */
 @media (max-width: 767px) {
@@ -360,18 +364,20 @@ tr.editing { background: var(--background-page); }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1rem;
+  background: var(--white);
 }
 
 .category-item {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 1rem;
+  background: var(--background-page);
 }
 
 .category-actions {
   display: flex;
   gap: 6px;
+  justify-content: flex-end;
 }
 
 .category-actions button {

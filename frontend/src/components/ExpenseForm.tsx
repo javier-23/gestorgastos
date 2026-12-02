@@ -45,7 +45,7 @@ export function ExpenseForm({categorias, gasto, onSaved, onCancel }: ExpenseForm
 
   return (
     <form className="form" onSubmit={handleSubmit}>
-      <h4>{gasto ? 'Editar gasto' : 'Nuevo gasto'}</h4>
+      <h3>{gasto ? 'Editar gasto' : 'Nuevo gasto'}</h3>
 
       <div className="form-row">
         <label className="field">

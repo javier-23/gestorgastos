@@ -69,7 +69,7 @@ export function ExpensesPage() {
       </div>
 
       <section className="card">
-        <h4>Gastos del mes</h4>
+        <h3>Gastos del mes</h3>
         {(error || errorGasto) && <p className="bad">{error || errorGasto}</p>}
         {!error && ocurrencias.length === 0 && <p className="muted">No hay gastos este mes</p>}
 

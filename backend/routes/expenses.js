@@ -179,4 +179,32 @@ router.delete('/:id', async (req, res) => {
     }
 })
 
+// Obtener un gasto por su ID, incluyendo la información de la categoría
+router.get('/:id', async (req, res) => {
+    const id = idSchema.safeParse(req.params.id)
+    if (!id.success) {
+        return res.status(400).json({ error: id.error.errors })
+    }
+
+    try{
+        const {rows} = await pool.query(
+            `SELECT e.id, e.date, e.total, e.concept, e.frequency, e.end_date,
+              c.id AS category_id, c.name AS category_name,
+              c.color AS category_color, c.icon AS category_icon
+            FROM expenses e
+            JOIN category c ON c.id = e.id_category
+            WHERE e.id = $1 AND e.id_user = $2
+            ORDER BY e.date DESC, e.id DESC`,
+            [id.data, req.username]
+        )
+        if (rows.length === 0) {
+            return res.status(404).json({ error: 'Gasto no encontrado' })
+        }
+        res.json(rows[0])
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ error: 'Error interno' })
+    }
+})
+
 export default router

@@ -1,35 +1,19 @@
-import { useEffect, useState } from 'react'
-import { fetchApi } from '../api'
 import { FRECUENCIAS, formatDate } from '../format'
-import type { Ocurrencia } from '../types'
+import { useOcurrencias } from '../hooks/useOcurrencias'
 
-const MAX_GASTOS = 5
 
-// del 1 al último día del mes; new Date(year, month, 0) es el día 0 del mes siguiente, o sea, el último de este
-function rangoDelMes(mes: string) {
-  const [year, month] = mes.split('-').map(Number)
-  const ultimoDia = new Date(year, month, 0).getDate()
-  return { from: `${mes}-01`, to: `${mes}-${String(ultimoDia).padStart(2, '0')}` }
-}
+const MAX_GASTOS = 6
 
 interface TopExpensesProps {
   mes: string
+  refrescar: number
 }
 
-export function TopExpenses({mes}: TopExpensesProps){
+export function TopExpenses({mes, refrescar}: TopExpensesProps){
 
-    const [gastos, setGastos] = useState<Ocurrencia[]>([])
-    const [error, setError] = useState('')
+    const { ocurrencias, error } = useOcurrencias(mes, refrescar)
 
-    useEffect(()=>{
-        const {from, to} = rangoDelMes(mes)
-
-        fetchApi(`/expenses/occurrences?from=${from}&to=${to}&limit=${MAX_GASTOS}`)
-            .then((datos: Ocurrencia[]) => setGastos(datos))
-            .catch(err => { setError(err.message)
-        })
-
-    },[mes])
+    const gastos = [...ocurrencias].slice(0, MAX_GASTOS)
 
     return(
         <div style={{ backgroundColor: 'var(--white)', borderRadius: 'var(--radius)', padding: 12 }}>
@@ -51,15 +35,15 @@ export function TopExpenses({mes}: TopExpensesProps){
                 <tbody>
                     {gastos.map(g => (
                         <tr key={`${g.id}-${g.date}`} style={{ textAlign: 'left',borderBottom: '1px solid #f3f4f6' }}>
-                            <td style={{ padding: '8px 4px' }}>{g.concept ?? 'Sin concepto'}</td>
-                            <td style={{ padding: '8px 4px' }}>
+                            <td style={{ padding: '12px 4px' }}>{g.concept ?? 'Sin concepto'}</td>
+                            <td style={{ padding: '12px 4px' }}>
                                 <span style={{ background: g.category_color, color: 'white', padding: '2px 8px', borderRadius: 4 }}>
                                 {g.category_name}
                                 </span>
                             </td>
-                            <td style={{ padding: '8px 4px' }}>{FRECUENCIAS[g.frequency]}</td>
-                            <td style={{ padding: '8px 4px' }}>{formatDate(g.date)}</td>
-                            <td style={{ padding: '8px 4px', textAlign: 'right' }}>
+                            <td style={{ padding: '12px 4px' }}>{FRECUENCIAS[g.frequency]}</td>
+                            <td style={{ padding: '12px 4px' }}>{formatDate(g.date)}</td>
+                            <td style={{ padding: '12px 4px', textAlign: 'right' }}>
                                 <strong>{Number(g.total).toFixed(2)} €</strong>
                             </td>
                         </tr>

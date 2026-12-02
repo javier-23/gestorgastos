@@ -38,4 +38,5 @@ export interface Ocurrencia {
   frequency: Gasto['frequency']
   category_name: string
   category_color: string
+  end_date: string | null
 }

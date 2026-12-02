@@ -37,3 +37,10 @@ export function mesAnio(mes: string) {
   const date = new Date(year, month - 1)
   return `${date.toLocaleString('es-ES', { month: 'long' })}, ${year}`
 }
+
+// del 1 al último día del mes; new Date(year, month, 0) es el día 0 del mes siguiente, o sea, el último de este
+export function rangoDelMes(mes: string) {
+  const [year, month] = mes.split('-').map(Number)
+  const ultimoDia = new Date(year, month, 0).getDate()
+  return { from: `${mes}-01`, to: `${mes}-${String(ultimoDia).padStart(2, '0')}` }
+}

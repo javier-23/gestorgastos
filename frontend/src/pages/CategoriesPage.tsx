@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Categoria } from '../types'
 import { CategoryForm } from '../components/CategoryForm'
 import { fetchApi } from '../api'
+import { CategoryIcon } from '../components/CategoryIcons'
 
 export function CategoriesPage() {
   const [categorias, setCategorias] = useState<Categoria[]>([])
@@ -31,7 +32,8 @@ export function CategoriesPage() {
       {categorias.length === 0 && <p>No tienes categorías todavía</p>}
       {categorias.map(c => (
         <span key={c.id} style={{ marginRight: 12 }}>
-          <span style={{ background: c.color, color: 'white', padding: '4px 10px', marginRight: 4 }}>
+          <span style={{ display: 'flex', gap: 4, border: `2px solid ${c.color}`, backgroundColor: 'var(--white)', borderRadius: 'var(--radius)', padding: '4px 10px', marginRight: 4 }}>
+            <span style={{ color: c.color }}><CategoryIcon name={c.icon} /></span>
             {c.name}
           </span>
           <button onClick={() => { setErrorCategoria(''); setEditandoCat(c) }}>Editar</button>

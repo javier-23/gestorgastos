@@ -46,7 +46,9 @@ export function CategoryForm({categoria, onSaved, onCancel}: CategoryFormProps) 
             </select>
             <select value={icon} onChange={(e) => setIcon(e.target.value)}>
                 {ICONOS.map((icon) => (
-                    <option key={icon} value={icon}>{icon}</option>
+                    <option key={icon} value={icon}>
+                        {icon}
+                    </option>
                 ))}
             </select>
             <button type="submit">Crear</button>

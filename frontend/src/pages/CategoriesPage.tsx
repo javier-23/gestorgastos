@@ -27,20 +27,46 @@ export function CategoriesPage() {
   }
 
   return (
-    <div>
+    <div className="categories-page">
       <h2>Categorías</h2>
-      {categorias.length === 0 && <p>No tienes categorías todavía</p>}
-      {categorias.map(c => (
-        <span key={c.id} style={{ marginRight: 12 }}>
-          <span style={{ display: 'flex', gap: 4, border: `2px solid ${c.color}`, backgroundColor: 'var(--white)', borderRadius: 'var(--radius)', padding: '4px 10px', marginRight: 4 }}>
-            <span style={{ color: c.color }}><CategoryIcon name={c.icon} /></span>
-            {c.name}
-          </span>
-          <button onClick={() => { setErrorCategoria(''); setEditandoCat(c) }}>Editar</button>
-          <button onClick={() => borrarCategoria(c.id)}>Borrar</button>
-        </span>
-      ))}
-      {errorCategoria && <p>{errorCategoria}</p>}
+
+      {errorCategoria && <p className="bad">{errorCategoria}</p>}
+
+      {categorias.length === 0 ? (
+        <p className="muted">No tienes categorías todavía</p>
+      ) : (
+        <div className="categories-list">
+          {categorias.map(c => (
+            <article key={c.id} className="category-item card">
+              <span className="pill">
+                <span className="dot" style={{ backgroundColor: c.color }} />
+                <span style={{ color: c.color }}>
+                  <CategoryIcon name={c.icon} />
+                </span>
+                {c.name}
+              </span>
+
+              <div className="category-actions">
+                <button
+                  className="btn-secondary"
+                  onClick={() => {
+                    setErrorCategoria('')
+                    setEditandoCat(c)
+                  }}
+                >
+                  Editar
+                </button>
+                <button
+                  className="btn-danger"
+                  onClick={() => borrarCategoria(c.id)}
+                >
+                  Borrar
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
 
       <CategoryForm
         key={editandoCat?.id ?? 'nueva'}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Categoria, Gasto } from '../types'
 import { fetchApi } from '../api'
+import { FRECUENCIAS } from '../format'
 
 interface ExpenseFormProps {
   categorias: Categoria[]
@@ -43,34 +44,59 @@ export function ExpenseForm({categorias, gasto, onSaved, onCancel }: ExpenseForm
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{gasto ? 'Editar gasto' : 'Nuevo gasto'}</h2>
+    <form className="form" onSubmit={handleSubmit}>
+      <h4>{gasto ? 'Editar gasto' : 'Nuevo gasto'}</h4>
 
-      <input type="date" value={date} onChange={e => setDate(e.target.value)} required />
-      <input type="number" step="0.01" placeholder="Importe" value={total} onChange={e => setTotal(e.target.value)} required />
-      <input placeholder="Concepto" value={concept} onChange={e => setConcept(e.target.value)} />
+      <div className="form-row">
+        <label className="field">
+          <span>Fecha</span>
+          <input type="date" value={date} onChange={e => setDate(e.target.value)} required />
+        </label>
+        <label className="field">
+          <span>Importe (€)</span>
+          <input type="number" step="0.01" min="0.01" placeholder="0,00" value={total} onChange={e => setTotal(e.target.value)} required />
+        </label>
+      </div>
 
-      <select value={categoryId} onChange={e => setCategoryId(e.target.value)} required>
-        <option value="">Elige categoría</option>
-        {categorias.map(c => 
-            <option key={c.id} value={c.id}>{c.name}</option>
-        )}
-      </select>
+      <label className="field">
+        <span>Concepto</span>
+        <input placeholder="Opcional" value={concept} onChange={e => setConcept(e.target.value)} />
+      </label>
 
-      <select value={frequency} onChange={e => setFrequency(e.target.value as typeof frequency)}>
-        <option value="once">Puntual</option>
-        <option value="weekly">Semanal</option>
-        <option value="monthly">Mensual</option>
-        <option value="yearly">Anual</option>
-      </select>
+      <div className="form-row">
+        <label className="field">
+          <span>Categoría</span>
+          <select value={categoryId} onChange={e => setCategoryId(e.target.value)} required>
+            <option value="">Elige categoría</option>
+            {categorias.map(c => (
+              <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>Frecuencia</span>
+          <select value={frequency} onChange={e => setFrequency(e.target.value as 'once' | 'weekly' | 'monthly' | 'yearly')}>
+            <option value="once">Puntual</option>
+            <option value="weekly">Semanal</option>
+            <option value="monthly">Mensual</option>
+            <option value="yearly">Anual</option>
+          </select>
+        </label>
+      </div>
 
       {frequency !== 'once' && (
-        <input placeholder="Fecha fin" type="date" value={endDate} onChange={e => setEndDate(e.target.value)} />
+        <label className="field">
+          <span>Fecha fin (opcional)</span>
+          <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} />
+        </label>
       )}
 
-      <button type="submit">{gasto ? 'Guardar cambios' : 'Añadir'}</button>
-      {gasto && onCancel && <button type="button" onClick={onCancel}>Cancelar</button>}
-      {error && <p>{error}</p>}
+      {error && <p className="bad">{error}</p>}
+
+      <div className="form-actions">
+        <button type="submit">{gasto ? 'Guardar cambios' : 'Añadir gasto'}</button>
+        {gasto && onCancel && <button type="button" className="btn-secondary" onClick={onCancel}>Cancelar</button>}
+      </div>
     </form>
   )
 }

@@ -29,6 +29,7 @@ export function ExpensesPage() {
     try {
       const gasto = await fetchApi(`/expenses/${String(id)}`)
       if (gasto) setEditando(gasto)
+        if (window.innerWidth < 1024) window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
       setErrorGasto(err instanceof Error ? err.message : 'Error')
     }
@@ -47,37 +48,77 @@ export function ExpensesPage() {
   }
 
   return (
-    <div>
-      <ExpenseForm
-        key={editando?.id ?? 'nuevo'}
-        categorias={categorias}
-        gasto={editando}
-        onSaved={() => {
-          setEditando(null)
-          setRecarga(r => r + 1)
-        }}
-        onCancel={() => setEditando(null)}
-      />
+    <div className="split">
+      <div className="side">
+        <section className="card">
+          <ExpenseForm
+            key={editando?.id ?? 'nuevo'}
+            categorias={categorias}
+            gasto={editando}
+            onSaved={() => {
+              setEditando(null)
+              setRecarga(r => r + 1)
+            }}
+            onCancel={() => setEditando(null)}
+          />
+        </section>
 
-      <Budget mes={mesActual()} />
+        <section className="card">
+          <Budget mes={mes} />
+        </section>
+      </div>
 
-      <h2>Gastos del mes</h2>
-      {errorGasto && <p>{errorGasto}</p>}
-      {!error && ocurrencias.length === 0 && <p className="muted">No hay gastos este mes</p>}
-      {ocurrencias.map(g => (
-        <div key={g.id}>
-          <span style={{ background: g.category_color, color: 'white', padding: '2px 8px', marginRight: 8 }}>
-            {g.category_name}
-          </span>
-          <p>{formatDate(g.date)} {g.id} · {g.concept ?? 'Sin concepto'} · {g.total} € · {FRECUENCIAS[g.frequency]} · {g.end_date && `Hasta ${formatDate(g.end_date)}`}</p>
-          <button onClick={() => editar(g.id)}>
-            <Pencil size={16} style={{ marginLeft: 4 }} />
-          </button>
-          <button onClick={() => borrarGasto(g.id)}>
-            <Trash2 size={16} style={{ marginLeft: 4 }} />
-          </button>
-        </div>
-      ))}
+      <section className="card">
+        <h4>Gastos del mes</h4>
+        {(error || errorGasto) && <p className="bad">{error || errorGasto}</p>}
+        {!error && ocurrencias.length === 0 && <p className="muted">No hay gastos este mes</p>}
+
+        {ocurrencias.length > 0 && (
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Concepto</th>
+                  <th>Categoría</th>
+                  <th>Frecuencia</th>
+                  <th className="num">Importe</th>
+                  <th aria-label="Acciones"></th>
+                </tr>
+              </thead>
+              <tbody>
+                {ocurrencias.map(g => (
+                  <tr key={`${g.id}-${g.date}`} className={editando?.id === g.id ? 'editing' : undefined}>
+                    <td>{formatDate(g.date)}</td>
+                    <td>{g.concept ?? 'Sin concepto'}</td>
+                    <td>
+                      <span className="pill">
+                        <span className="dot" style={{ background: g.category_color }} />
+                        {g.category_name}
+                      </span>
+                    </td>
+                    <td>
+                      {FRECUENCIAS[g.frequency]}
+                      {g.end_date && <div className="muted small">Hasta {formatDate(g.end_date)}</div>}
+                    </td>
+                    <td className="num amount">{Number(g.total).toFixed(2)} €</td>
+                    <td className="num">
+                      <div className="actions">
+                        <button className="btn-icon btn-secondary" onClick={() => editar(g.id)} aria-label="Editar gasto">
+                          <Pencil size={16} />
+                        </button>
+                        <button className="btn-icon btn-danger" onClick={() => borrarGasto(g.id)} aria-label="Borrar gasto">
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </div>
   )
 }

@@ -36,24 +36,51 @@ export function CategoryForm({categoria, onSaved, onCancel}: CategoryFormProps) 
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <h1>{categoria ? 'Editar categoría' : 'Crear categoría'}</h1>
-            <input required placeholder="Nombre de la categoría" value={name} onChange={(e) => setName(e.target.value)} />
-            <select required value={color} onChange={(e) => setColor(e.target.value)}>
-                {COLORES.map((color) => (
+        <form className="form card" onSubmit={handleSubmit}>
+            <h4>{categoria ? 'Editar categoría' : 'Crear categoría'}</h4>
+
+            <label className="field">
+            <span>Nombre</span>
+            <input
+                required
+                placeholder="Nombre de la categoría"
+                value={name}
+                onChange={e => setName(e.target.value)}
+            />
+            </label>
+
+            <div className="form-row">
+            <label className="field">
+                <span>Color</span>
+                <select required value={color} onChange={e => setColor(e.target.value)}>
+                {COLORES.map(color => (
                     <option key={color} value={color}>{color}</option>
                 ))}
-            </select>
-            <select value={icon} onChange={(e) => setIcon(e.target.value)}>
-                {ICONOS.map((icon) => (
-                    <option key={icon} value={icon}>
-                        {icon}
-                    </option>
+                </select>
+            </label>
+
+            <label className="field">
+                <span>Icono</span>
+                <select value={icon} onChange={e => setIcon(e.target.value)}>
+                {ICONOS.map(icon => (
+                    <option key={icon} value={icon}>{icon}</option>
                 ))}
-            </select>
-            <button type="submit">Crear</button>
-            {categoria && onCancel && <button type="button" onClick={onCancel}>Cancelar</button>}
-            {error && <p>{error}</p>}
+                </select>
+            </label>
+            </div>
+
+            {error && <p className="bad">{error}</p>}
+
+            <div className="form-actions">
+            <button type="submit">
+                {categoria ? 'Guardar cambios' : 'Crear categoría'}
+            </button>
+            {categoria && onCancel && (
+                <button type="button" className="btn-secondary" onClick={onCancel}>
+                Cancelar
+                </button>
+            )}
+            </div>
         </form>
-    )
+        )
 }

@@ -9,13 +9,10 @@
   --radius: 5px;
 }
 
-
-
 #root {
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -115,11 +112,17 @@ button:hover { opacity: 0.9; }
     border: 2px solid var(--border-gray);
     border-radius: var(--radius);
   }
+  
+}
 
-  button{
-    display: flex;
-    align-items: center;
-  }
+.month button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  line-height: 1;
 }
 
 /* Contenido de la pagina */
@@ -207,9 +210,7 @@ button:hover { opacity: 0.9; }
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8;
         color: white;
-        padding: 4;
         border-radius: 14px;
         margin: 1rem;
         height: 30px;
@@ -229,5 +230,157 @@ button:hover { opacity: 0.9; }
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
+  }
+}
+
+/* Tarjeta, texto auxiliar */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.card h4 { margin: 0 0 1rem; font-size: 16px; font-weight: 600; }
+.muted { color: #8c9095; }
+.bad { color: var(--red); }
+.small { font-size: 12px; line-height: 18px; }
+
+/* Campos: rellenos de gris, como en el diseño */
+input, select {
+  font: inherit;
+  padding: 10px 14px;
+  background: var(--background-page);
+  color: var(--black);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius);
+}
+input::placeholder { color: #8c9095; }
+input:focus-visible, select:focus-visible { outline: none; border-color: var(--black); }
+button:focus-visible, .btnSpacer:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+/* Variantes de botón (las de icono se usan en las tablas) */
+.btn-secondary { 
+  background: var(--black); 
+  color: var(--white); 
+  border-color: var(--border-gray); 
+}
+.btn-danger { background: var(--red); border-color: var(--red); }
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+/* Pantalla de gastos: lista y formulario */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.side { display: grid; gap: 1rem; align-content: start; }
+
+@media (min-width: 1200px) {
+  .split { grid-template-columns: minmax(0, 1fr) 340px; }
+  .side { order: 2; } /* el formulario va a la derecha aunque esté primero en el código */
+}
+
+/* Formularios */
+.form { display: grid; gap: 1rem; }
+.form input, .form select { width: 100%; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8c9095;
+}
+.form-actions { display: flex; gap: 8px; }
+
+/* Tabla */
+.table-wrap { overflow-x: auto; }
+.table-wrap table { min-width: 560px; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 8px 4px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8c9095;
+  border-bottom: 1px solid var(--border-gray);
+}
+td { padding: 12px 4px; border-bottom: 1px solid var(--background-page); }
+th.num, td.num { text-align: left; }
+tr.editing { background: var(--background-page); }
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'cv05' 1;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.actions { display: flex; justify-content: flex-end; gap: 6px; }
+
+/* Categoría: pastilla neutra con el color del usuario solo en el punto */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: var(--background-page);
+  border-radius: 9999px;
+  font-size: 12px;
+}
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* Móvil: el menú pasa arriba y el contenido ocupa todo el ancho */
+@media (max-width: 767px) {
+  .layout { grid-template-columns: 1fr; }
+  .content { grid-column: auto; }
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 2px solid var(--border-gray);
+  }
+  .page { padding: 10px 16px 24px; }
+}
+
+.categories-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.categories-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.category-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.category-actions button {
+  padding: 8px 12px;
+}
+
+@media (max-width: 480px) {
+  .category-item {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

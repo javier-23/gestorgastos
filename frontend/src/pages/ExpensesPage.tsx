@@ -75,14 +75,14 @@ export function ExpensesPage() {
 
         {ocurrencias.length > 0 && (
           <div className="table-wrap">
-            <table>
+            <table className="expenses-table">
               <thead>
                 <tr>
                   <th>Fecha</th>
                   <th>Concepto</th>
                   <th>Categoría</th>
                   <th>Frecuencia</th>
-                  <th className="num">Importe</th>
+                  <th className="expenses-table__amount">Importe</th>
                   <th aria-label="Acciones"></th>
                 </tr>
               </thead>
@@ -92,8 +92,7 @@ export function ExpensesPage() {
                     <td>{formatDate(g.date)}</td>
                     <td>{g.concept ?? 'Sin concepto'}</td>
                     <td>
-                      <span className="pill">
-                        <span className="dot" style={{ background: g.category_color }} />
+                      <span className="expenses-table__category" style={{ backgroundColor: g.category_color }}>
                         {g.category_name}
                       </span>
                     </td>
@@ -101,7 +100,7 @@ export function ExpensesPage() {
                       {FRECUENCIAS[g.frequency]}
                       {g.end_date && <div className="muted small">Hasta {formatDate(g.end_date)}</div>}
                     </td>
-                    <td className="num amount">{Number(g.total).toFixed(2)} €</td>
+                    <td className="expenses-table__amount amount">{Number(g.total).toFixed(2)} €</td>
                     <td className="num">
                       <div className="actions">
                         <button className="btn-icon btn-secondary" onClick={() => editar(g.id)} aria-label="Editar gasto">

@@ -28,7 +28,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="form" onSubmit={handleSubmit}>
       <h1>Iniciar sesión</h1>
       <input placeholder="Usuario" value={username} onChange={e => setUser(e.target.value)} />
       <input type="password" placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} />

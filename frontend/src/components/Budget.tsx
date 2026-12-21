@@ -29,7 +29,7 @@ export function Budget({ mes }: BudgetProps) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="form" onSubmit={handleSubmit}>
             <h3>Presupuesto</h3>
             <input type="number" min="0.01" step="0.01" placeholder="Presupuesto mes actual" value={total} onChange={e => setTotal(e.target.value)} required />
             <button type="submit">Guardar presupuesto</button>

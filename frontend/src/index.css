@@ -9,6 +9,12 @@
   --radius: 5px;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 #root {
   max-width: 100%;
   margin: 0 auto;
@@ -113,7 +119,7 @@ button:hover { opacity: 0.9; }
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 130px;
+    width: 150px;
     padding: 0 8px;
     border: 2px solid var(--border-gray);
     border-radius: var(--radius);
@@ -244,6 +250,7 @@ button:hover { opacity: 0.9; }
   background: var(--white);
   border-radius: var(--radius);
   padding: 1.5rem;
+  min-width: 0;
 }
 .card h4 { margin: 0 0 1rem; font-size: 16px; font-weight: 600; }
 .muted { color: #8c9095; }
@@ -294,9 +301,18 @@ button:focus-visible, .btnSpacer:focus-visible { outline: 2px solid var(--black)
 
 /* Formularios */
 .form { display: grid; gap: 1rem; }
-.form input, .form select { width: 100%; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
 .field { display: grid; gap: 6px; min-width: 0; }
+.field > input,
+.field > select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
 .field > span {
   font-size: 11px;
   font-weight: 600;
@@ -307,7 +323,12 @@ button:focus-visible, .btnSpacer:focus-visible { outline: 2px solid var(--black)
 .form-actions { display: flex; gap: 8px; }
 
 /* Tabla */
-.table-wrap { overflow-x: auto; }
+.top-expenses {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.table-wrap { width: 100%; min-width: 0; overflow-x: auto; }
 .table-wrap table { min-width: 560px; }
 table { width: 100%; border-collapse: collapse; }
 th {
@@ -324,6 +345,36 @@ td { padding: 12px 4px; border-bottom: 1px solid var(--background-page); }
 th.num, td.num { text-align: left; }
 tr.editing { background: var(--background-page); }
 
+.expenses-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.expenses-table thead tr {
+  text-align: left;
+  border-bottom: 2px solid #e5e7eb;
+}
+.expenses-table th {
+  padding: 8px 4px;
+  border-bottom: 2px solid #e5e7eb;
+}
+.expenses-table tbody tr {
+  text-align: left;
+  border-bottom: 1px solid #f3f4f6;
+}
+.expenses-table td {
+  padding: 12px 4px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.expenses-table .expenses-table__amount {
+  text-align: right;
+}
+.expenses-table__category {
+  display: inline-block;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
 .amount {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1, 'cv05' 1;
@@ -332,8 +383,15 @@ tr.editing { background: var(--background-page); }
 }
 .actions { display: flex; justify-content: flex-end; gap: 6px; }
 
-/* Categoría: pastilla neutra con el color del usuario solo en el punto */
+/* Categoría: pastilla neutra con el color */
 .pill {
+
+  span{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
   display: flex;
   flex-direction: row;
   height: 50px;
@@ -385,6 +443,9 @@ tr.editing { background: var(--background-page); }
 }
 
 @media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .category-item {
     align-items: flex-start;
     flex-direction: column;

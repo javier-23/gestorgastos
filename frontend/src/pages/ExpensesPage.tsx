@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Categoria, Gasto } from '../types'
 import { ExpenseForm } from '../components/ExpenseForm.tsx'
-import { FRECUENCIAS, formatDate, mesActual } from '../format'
+import { FRECUENCIAS, formatDate } from '../format'
 import { fetchApi } from '../api'
 import { Budget } from '../components/Budget.tsx'
 import type { LayoutContext } from '../components/Layout'

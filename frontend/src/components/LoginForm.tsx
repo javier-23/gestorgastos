@@ -28,13 +28,15 @@ export function LoginForm({ onLogin }: LoginFormProps) {
   }
 
   return (
-    <form className="form" onSubmit={handleSubmit}>
-      <h1>Iniciar sesión</h1>
-      <input placeholder="Usuario" value={username} onChange={e => setUser(e.target.value)} />
-      <input type="password" placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} />
-      <button type="submit">Entrar</button>
-      {error && <p>{error}</p>}
-      <p>¿No tienes cuenta? <Link to="/register">Crear cuenta</Link></p>
-    </form>
+    <main className="auth-page">
+      <form className="auth-card form" onSubmit={handleSubmit}>
+        <h1>Iniciar sesión</h1>
+        <input placeholder="Usuario" value={username} onChange={e => setUser(e.target.value)} required/>
+        <input type="password" placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} required/>
+        <button type="submit">Entrar</button>
+        {error && <p>{error}</p>}
+        <p>¿No tienes cuenta? <Link to="/register">Crear cuenta</Link></p>
+      </form>
+    </main>
   )
 }

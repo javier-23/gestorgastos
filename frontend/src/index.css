@@ -299,6 +299,29 @@ button:focus-visible, .btnSpacer:focus-visible { outline: 2px solid var(--black)
   .side { order: 2; } /* el formulario va a la derecha aunque esté primero en el código */
 }
 
+.auth-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--background-page);
+}
+
+.auth-card {
+  width: min(100%, 420px);
+  padding: 32px;
+  background: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius);
+  text-align: left;
+
+  h1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 /* Formularios */
 .form { display: grid; gap: 1rem; }
 .form-row {

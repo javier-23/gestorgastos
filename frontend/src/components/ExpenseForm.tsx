@@ -29,7 +29,7 @@ export function ExpenseForm({categorias, gasto, onSaved, onCancel }: ExpenseForm
             body: JSON.stringify({
                 date,
                 total: Number(total),
-                concept: concept || null,
+                concept: concept || undefined,
                 id_category: Number(categoryId),
                 frequency,
                 end_date: frequency === 'once' ? null : endDate || null
@@ -60,7 +60,7 @@ export function ExpenseForm({categorias, gasto, onSaved, onCancel }: ExpenseForm
 
       <label className="field">
         <span>Concepto</span>
-        <input placeholder="Opcional" value={concept} onChange={e => setConcept(e.target.value)} />
+        <input placeholder="Descripción del gasto" value={concept} onChange={e => setConcept(e.target.value)} />
       </label>
 
       <div className="form-row">
